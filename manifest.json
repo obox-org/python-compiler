@@ -1,0 +1,29 @@
+{
+  "id": "python-compiler.chenzhi",
+  "name": "%ext.name%",
+  "author": "chenzhi",
+  "publisher": "chenzhi",
+  "version": "1.0.0",
+  "description": "%ext.description%",
+  "icon": "FileCode2",
+  "category": "developer",
+  "runtime": "js",
+  "contributes": {
+    "apps": [
+      {
+        "id": "python-compiler",
+        "name": "%ext.name%",
+        "description": "%ext.description%",
+        "icon": "FileCode2",
+        "category": "developer",
+        "entry": "dist/index.html",
+        "defaultWindow": {
+          "width": 980,
+          "height": 680,
+          "minWidth": 760,
+          "minHeight": 520
+        }
+      }
+    ]
+  }
+}

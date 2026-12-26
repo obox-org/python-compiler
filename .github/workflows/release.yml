@@ -1,0 +1,38 @@
+name: Release Python Compiler Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-oix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install frontend dependencies and build Vite micro-frontend
+        working-directory: frontend
+        run: |
+          npm install
+          npm run build
+
+      - name: Package .oix archive
+        run: node scripts/build_oix.mjs
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.oix
+          generate_release_notes: true
